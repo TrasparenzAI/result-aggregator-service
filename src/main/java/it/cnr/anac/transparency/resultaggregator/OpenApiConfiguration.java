@@ -30,7 +30,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @OpenAPIDefinition(
     info = @Info(title = "Transparency Results Aggregator Service", 
-    version = "0.1.0", 
+    version = "0.3.0", 
     description = "Transparency Results Aggregator Service si occupa di aggregare i risultati delle verifiche di conformità "
         + "completandoli con informazioni prelevate da altri servizi."),
     servers = {
