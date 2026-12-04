@@ -22,15 +22,19 @@ import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import io.swagger.v3.oas.annotations.security.SecuritySchemes;
 import io.swagger.v3.oas.annotations.servers.Server;
+import org.springdoc.core.customizers.OpenApiCustomizer;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.boot.info.BuildProperties;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
  * Configurazione dei parametri generali della documentazione tramite OpenAPI.
+ * La versione del servizio è letta dalle informazioni di build (META-INF/build-info.properties).
  */
 @Configuration
 @OpenAPIDefinition(
     info = @Info(title = "Transparency Results Aggregator Service", 
-    version = "0.1.0", 
     description = "Transparency Results Aggregator Service si occupa di aggregare i risultati delle verifiche di conformità "
         + "completandoli con informazioni prelevate da altri servizi."),
     servers = {
@@ -46,5 +50,13 @@ import org.springframework.context.annotation.Configuration;
 })
 public class OpenApiConfiguration {
 
-  //Empty class
+  /**
+   * Imposta nella documentazione OpenAPI la versione del servizio presa dalle informazioni
+   * di build generate dal goal build-info dello spring-boot-maven-plugin.
+   */
+  @Bean
+  OpenApiCustomizer buildVersionOpenApiCustomizer(ObjectProvider<BuildProperties> buildProperties) {
+    return openApi -> buildProperties.ifAvailable(
+        build -> openApi.getInfo().setVersion(build.getVersion()));
+  }
 }
